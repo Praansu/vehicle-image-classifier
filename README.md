@@ -15,11 +15,11 @@ Labelled them all myself with a little PyQt tool I made because labelling 400 im
 ```bash
 # Train
 pip install -r requirements.txt
-python train.py --epochs 10
+python src/train.py --epochs 10
 
 # Serve API
 pip install -r requirements-api.txt
-python api.py  # FastAPI on :8000
+uvicorn api.main:app --port 8000
 ```
 
 Or with Docker:
@@ -45,7 +45,7 @@ Weights in `weights/best.pt`. Data layout in `data/` — 4 folders.
 |-------|----------|
 | Bus | ~92% |
 | Car | ~94% |
-| Bike | ~88% |
+| Motorcycle | ~88% |
 | Truck | ~86% |
 | **Overall** | **~90%** |
 
